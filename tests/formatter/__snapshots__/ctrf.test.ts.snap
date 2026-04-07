@@ -1,0 +1,262 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`no packages 1`] = `
+"{
+  "reportFormat": "CTRF",
+  "specVersion": "0.0.0",
+  "results": {
+    "tool": {
+      "name": "node-audit-formatter"
+    },
+    "summary": {
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 0,
+      "other": 0,
+      "start": 1577836800000,
+      "stop": 1577836800000
+    },
+    "tests": []
+  }
+}"
+`;
+
+exports[`single package with minimal options 1`] = `
+"{
+  "reportFormat": "CTRF",
+  "specVersion": "0.0.0",
+  "results": {
+    "tool": {
+      "name": "node-audit-formatter"
+    },
+    "summary": {
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "skipped": 0,
+      "other": 0,
+      "start": 1577836800000,
+      "stop": 1577836800000
+    },
+    "tests": [
+      {
+        "name": "my-package vulnerable to some stupid exploit",
+        "status": "failed",
+        "type": "audit",
+        "trace": "",
+        "duration": 0,
+        "suite": [
+          "my-package"
+        ],
+        "extra": {
+          "vulnerableVersions": ">=1.0.0 <=1.3.2",
+          "severity": "high"
+        }
+      }
+    ]
+  }
+}"
+`;
+
+exports[`single package with all options 1`] = `
+"{
+  "reportFormat": "CTRF",
+  "specVersion": "0.0.0",
+  "results": {
+    "tool": {
+      "name": "node-audit-formatter"
+    },
+    "summary": {
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "skipped": 0,
+      "other": 0,
+      "start": 1577836800000,
+      "stop": 1577836800000
+    },
+    "tests": [
+      {
+        "name": "my-package vulnerable to some stupid exploit",
+        "status": "failed",
+        "type": "audit",
+        "trace": "### Impact\\n\\nThis package is completely broken\\n\\n### Workarounds\\n\\nThere are no known workarounds.",
+        "duration": 0,
+        "suite": [
+          "my-other-package",
+          "my-package"
+        ],
+        "extra": {
+          "path": "my-other-package>my-package",
+          "vulnerableVersions": ">=1.0.0 <=1.3.2",
+          "patchedVersions": ">=1.3.3",
+          "url": "https://example.org/advisories/EXAMPLE-1234",
+          "severity": "high",
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          }
+        }
+      }
+    ]
+  }
+}"
+`;
+
+exports[`multiple packages with minimal options 1`] = `
+"{
+  "reportFormat": "CTRF",
+  "specVersion": "0.0.0",
+  "results": {
+    "tool": {
+      "name": "node-audit-formatter"
+    },
+    "summary": {
+      "tests": 3,
+      "passed": 0,
+      "failed": 3,
+      "pending": 0,
+      "skipped": 0,
+      "other": 0,
+      "start": 1577836800000,
+      "stop": 1577836800000
+    },
+    "tests": [
+      {
+        "name": "my-package vulnerable to some stupid exploit",
+        "status": "failed",
+        "type": "audit",
+        "trace": "",
+        "duration": 0,
+        "suite": [
+          "my-package"
+        ],
+        "extra": {
+          "vulnerableVersions": ">=1.0.0 <=1.3.2",
+          "severity": "high"
+        }
+      },
+      {
+        "name": "my-package vulnerable to some other stupid exploit",
+        "status": "failed",
+        "type": "audit",
+        "trace": "",
+        "duration": 0,
+        "suite": [
+          "my-package"
+        ],
+        "extra": {
+          "vulnerableVersions": ">=1.3.0 <=1.3.5",
+          "severity": "moderate"
+        }
+      },
+      {
+        "name": "my-other-package vulnerable to yet another stupid exploit",
+        "status": "failed",
+        "type": "audit",
+        "trace": "",
+        "duration": 0,
+        "suite": [
+          "my-other-package"
+        ],
+        "extra": {
+          "vulnerableVersions": ">=4.0.0 <=4.1.3",
+          "severity": "moderate"
+        }
+      }
+    ]
+  }
+}"
+`;
+
+exports[`multiple packages with all options 1`] = `
+"{
+  "reportFormat": "CTRF",
+  "specVersion": "0.0.0",
+  "results": {
+    "tool": {
+      "name": "node-audit-formatter"
+    },
+    "summary": {
+      "tests": 3,
+      "passed": 0,
+      "failed": 3,
+      "pending": 0,
+      "skipped": 0,
+      "other": 0,
+      "start": 1577836800000,
+      "stop": 1577836800000
+    },
+    "tests": [
+      {
+        "name": "my-package vulnerable to some stupid exploit",
+        "status": "failed",
+        "type": "audit",
+        "trace": "### Impact\\n\\nThis package is completely broken\\n\\n### Workarounds\\n\\nThere are no known workarounds.",
+        "duration": 0,
+        "suite": [
+          "my-package"
+        ],
+        "extra": {
+          "path": "my-package",
+          "vulnerableVersions": ">=1.0.0 <=1.3.2",
+          "patchedVersions": ">=1.3.3",
+          "url": "https://example.org/advisories/EXAMPLE-1234",
+          "severity": "moderate",
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          }
+        }
+      },
+      {
+        "name": "my-package vulnerable to some other stupid exploit",
+        "status": "failed",
+        "type": "audit",
+        "trace": "### Impact\\n\\nThis package is completely broken and unsafe to use\\n\\n### Workarounds\\n\\nThere are no known workarounds, good luck.",
+        "duration": 0,
+        "suite": [
+          "my-other-package",
+          "my-package"
+        ],
+        "extra": {
+          "path": "my-other-package>my-package",
+          "vulnerableVersions": ">=1.3.0 <=1.3.5",
+          "patchedVersions": ">=1.3.6",
+          "url": "https://example.org/advisories/EXAMPLE-12345",
+          "severity": "high",
+          "cvss": {
+            "score": 6.8,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          }
+        }
+      },
+      {
+        "name": "my-other-package vulnerable to some random exploit",
+        "status": "failed",
+        "type": "audit",
+        "trace": "### Impact\\n\\nSevere impact, like world ending.\\n\\n### Workarounds\\n\\nTurn it off and on again, should do the trick.",
+        "duration": 0,
+        "suite": [
+          "my-other-package"
+        ],
+        "extra": {
+          "path": "my-other-package",
+          "vulnerableVersions": ">=2.0.0 <=3.0.5",
+          "patchedVersions": ">=4.0.0",
+          "url": "https://example.org/advisories/EXAMPLE-123456",
+          "severity": "critical",
+          "cvss": {
+            "score": 9.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          }
+        }
+      }
+    ]
+  }
+}"
+`;

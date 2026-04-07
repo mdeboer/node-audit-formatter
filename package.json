@@ -1,0 +1,52 @@
+{
+    "name": "node-audit-formatter",
+    "version": "1.0.1",
+    "description": "Parse JSON audit reports from your favourite NodeJS package managers and convert them into standard report formats like JUnit",
+    "homepage": "https://github.com/mdeboer/node-audit-formatter",
+    "bugs": {
+        "url": "https://github.com/mdeboer/node-audit-formatter/issues"
+    },
+    "author": {
+        "name": "Maarten de Boer",
+        "email": "info@maartendeboer.net"
+    },
+    "license": "MIT",
+    "engines": {
+        "bun": "1.3.13"
+    },
+    "engineStrict": true,
+    "keywords": [
+        "bun",
+        "npm",
+        "yarn",
+        "pnpm",
+        "audit",
+        "junit",
+        "ctrf",
+        "report",
+        "ci",
+        "vulnerability",
+        "vulnerabilities",
+        "security"
+    ],
+    "bin": "./src/main.ts",
+    "files": [
+        "src",
+        "tsconfig.json"
+    ],
+    "dependencies": {
+        "@commander-js/extra-typings": "^14.0.0",
+        "commander": "^14.0.3",
+        "ts-pattern": "^5.9.0",
+        "xmlbuilder2": "^4.0.3"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@stylistic/eslint-plugin": "^5.10.0",
+        "@types/bun": "^1.3.12",
+        "ctrf": "^0.2.0",
+        "eslint": "^10.2.1",
+        "globals": "^17.5.0",
+        "typescript-eslint": "^8.59.0"
+    }
+}

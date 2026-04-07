@@ -1,0 +1,365 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`yarn classic can parse report 1`] = `
+[
+  {
+    "id": 1085693,
+    "longDescription": 
+"Name: underscore.string
+Path: js-yaml>argparse>underscore.string
+Severity: moderate
+Vulnerable versions: <3.3.5
+Patched versions: >=3.3.5
+URL: https://github.com/advisories/GHSA-v2p6-4mp7-3r9v
+
+Versions of \`underscore.string\` prior to *3.3.5* are vulnerable to Regular Expression Denial of Service (ReDoS).
+
+The function \`unescapeHTML\` is vulnerable to ReDoS due to an overly-broad regex. The slowdown is approximately 2s for 50,000 characters but grows exponentially with larger inputs.
+
+
+## Recommendation
+
+Upgrade to version 3.3.5 or higher."
+,
+    "name": "underscore.string",
+    "patchedVersions": ">=3.3.5",
+    "path": "js-yaml>argparse>underscore.string",
+    "severity": "moderate",
+    "shortDescription": "Regular Expression Denial of Service in underscore.string",
+    "url": "https://github.com/advisories/GHSA-v2p6-4mp7-3r9v",
+    "vulnerableVersions": "<3.3.5",
+  },
+  {
+    "cvss": {
+      "score": 5.9,
+      "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    },
+    "id": 1085724,
+    "longDescription": 
+"Name: js-yaml
+Path: js-yaml
+Severity: moderate
+Vulnerable versions: <3.13.0
+Patched versions: >=3.13.0
+CVSS: 5.9 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H)
+URL: https://github.com/advisories/GHSA-2pr6-76vf-7546
+
+Versions of \`js-yaml\` prior to 3.13.0 are vulnerable to Denial of Service. By parsing a carefully-crafted YAML file, the node process stalls and may exhaust system resources leading to a Denial of Service.
+
+
+## Recommendation
+
+Upgrade to version 3.13.0."
+,
+    "name": "js-yaml",
+    "patchedVersions": ">=3.13.0",
+    "path": "js-yaml",
+    "severity": "moderate",
+    "shortDescription": "Denial of Service in js-yaml",
+    "url": "https://github.com/advisories/GHSA-2pr6-76vf-7546",
+    "vulnerableVersions": "<3.13.0",
+  },
+  {
+    "id": 1095058,
+    "longDescription": 
+"Name: js-yaml
+Path: js-yaml
+Severity: high
+Vulnerable versions: <3.13.1
+Patched versions: >=3.13.1
+URL: https://github.com/advisories/GHSA-8j8c-7jfh-h6hx
+
+Versions of \`js-yaml\` prior to 3.13.1 are vulnerable to Code Injection. The \`load()\` function may execute arbitrary code injected through a malicious YAML file. Objects that have \`toString\` as key, JavaScript code as value and are used as explicit mapping keys allow attackers to execute the supplied code through the \`load()\` function. The \`safeLoad()\` function is unaffected.
+
+An example payload is 
+\`{ toString: !<tag:yaml.org,2002:js/function> 'function (){return Date.now()}' } : 1\` 
+which returns the object 
+{
+  "1553107949161": 1
+}
+
+
+## Recommendation
+
+Upgrade to version 3.13.1."
+,
+    "name": "js-yaml",
+    "patchedVersions": ">=3.13.1",
+    "path": "js-yaml",
+    "severity": "high",
+    "shortDescription": "Code Injection in js-yaml",
+    "url": "https://github.com/advisories/GHSA-8j8c-7jfh-h6hx",
+    "vulnerableVersions": "<3.13.1",
+  },
+  {
+    "cvss": {
+      "score": 9.8,
+      "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    },
+    "id": 1109570,
+    "longDescription": 
+"Name: underscore
+Path: js-yaml>argparse>underscore
+Severity: critical
+Vulnerable versions: >=1.3.2 <1.12.1
+Patched versions: >=1.12.1
+CVSS: 9.8 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H)
+URL: https://github.com/advisories/GHSA-cf4h-3jhx-xvhq
+
+The package \`underscore\` from 1.13.0-0 and before 1.13.0-2, from 1.3.2 and before 1.12.1 are vulnerable to Arbitrary Code Execution via the template function, particularly when a variable property is passed as an argument as it is not sanitized."
+,
+    "name": "underscore",
+    "patchedVersions": ">=1.12.1",
+    "path": "js-yaml>argparse>underscore",
+    "severity": "critical",
+    "shortDescription": "Arbitrary Code Execution in underscore",
+    "url": "https://github.com/advisories/GHSA-cf4h-3jhx-xvhq",
+    "vulnerableVersions": ">=1.3.2 <1.12.1",
+  },
+  {
+    "cvss": {
+      "score": 5.3,
+      "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+    },
+    "id": 1112714,
+    "longDescription": 
+"Name: js-yaml
+Path: js-yaml
+Severity: moderate
+Vulnerable versions: <3.14.2
+Patched versions: >=3.14.2
+CVSS: 5.3 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N)
+URL: https://github.com/advisories/GHSA-mh29-5h37-fv8m
+
+### Impact
+
+In js-yaml 4.1.0, 4.0.0, and 3.14.1 and below, it's possible for an attacker to modify the prototype of the result of a parsed yaml document via prototype pollution (\`__proto__\`). All users who parse untrusted yaml documents may be impacted.
+
+### Patches
+
+Problem is patched in js-yaml 4.1.1 and 3.14.2.
+
+### Workarounds
+
+You can protect against this kind of attack on the server by using \`node --disable-proto=delete\` or \`deno\` (in Deno, pollution protection is on by default).
+
+### References
+
+https://cheatsheetseries.owasp.org/cheatsheets/Prototype_Pollution_Prevention_Cheat_Sheet.html"
+,
+    "name": "js-yaml",
+    "patchedVersions": ">=3.14.2",
+    "path": "js-yaml",
+    "severity": "moderate",
+    "shortDescription": "js-yaml has prototype pollution in merge (<<)",
+    "url": "https://github.com/advisories/GHSA-mh29-5h37-fv8m",
+    "vulnerableVersions": "<3.14.2",
+  },
+  {
+    "id": 1113950,
+    "longDescription": 
+"Name: underscore
+Path: js-yaml>argparse>underscore
+Severity: high
+Vulnerable versions: <=1.13.7
+Patched versions: >=1.13.8
+URL: https://github.com/advisories/GHSA-qpx9-hpmf-5gmw
+
+### Impact
+
+In simple words, some programs that use \`_.flatten\` or \`_.isEqual\` could be made to crash. Someone who wants to do harm may be able to do this on purpose. This can only be done if the program has special properties. It only works in Underscore versions up to 1.13.7. A more detailed explanation follows.
+
+In affected versions of Underscore, the \`_.flatten\` and \`_.isEqual\` functions use recursion without a depth limit. Under very specific conditions, detailed below, an attacker could exploit this in a Denial of Service (DoS) attack by triggering a stack overflow.
+
+A proof of concept (PoC) for this type of attack with \`_.isEqual\`:
+
+\`\`\`js
+const _ = require('underscore');
+
+// build JSON string for nested object ~4500 levels deep
+// (for this to be an attack, the JSON would have to come from
+// a request or other untrusted input)
+let json = '';
+for (let i = 0; i < 4500; i++) json += '{"n":';
+json += '"x"';
+for (let i = 0; i < 4500; i++) json += '}';
+
+// construct two distinct objects with equal shape from the above JSON
+const a = JSON.parse(json);
+const b = JSON.parse(json);
+
+_.isEqual(a, b); // RangeError: Maximum call stack size exceeded
+\`\`\`
+
+A proof of concept (PoC) for this type of attack with \`_.flatten\`:
+
+\`\`\`js
+const _ = require('underscore');
+
+// build nested array ~4500 levels deep
+// (like with _.isEqual, this nested array would have to be sourced
+// from an untrusted external source for it to be an attack)
+let nested = [];
+for (let i = 0; i < 4500; i++) nested = [nested];
+
+_.flatten(nested); // RangeError: Maximum call stack size exceeded
+\`\`\`
+
+An application that crashes because of this can be restarted, so the bug is most relevant to applications for which continued operation is important, such as server applications. Furthermore, an application is only vulnerable to this type of attack if ALL of the following conditions are met:
+
+- Untrusted input must be used to create a recursive datastructure, for example using \`JSON.parse\`, with no enforced depth limit.
+- The datastructure thus created must be passed to \`_.flatten\` or \`_.isEqual\`.
+- In the case of \`_.flatten\`, the vulnerability can only be exploited if it is possible for a remote client to prepare a datastructure that consists of arrays at all levels AND if no finite depth limit is passed as the second argument to \`_.flatten\`.
+- In the case of \`_.isEqual\`, the vulnerability can only be exploited if there exists a code path in which two distinct datastructures that were submitted by the same remote client are compared using \`_.isEqual\`. For example, if a client submits data that are stored in a database, and the same client can later submit another datastructure that is then compared to the data that were saved in the database previously, OR if a client submits a single request, but its data are parsed twice, creating two non-identical but equivalent datastructures that are then compared.
+- Exceptions originating from the call to \`_.flatten\` or \`_.isEqual\`, as a result of a stack overflow, are not being caught.
+
+All versions of Underscore up to and including 1.13.7 are affected by this weakness.
+
+### Patches
+
+The problem has been patched in version 1.13.8. Upgrading to 1.13.8 or later completely prevents exploitation.
+
+**Note:** historically, there have been breaking changes in minor releases of Underscore, especially between versions 1.6 and 1.9. However, upgrading from version 1.9 or later to any later 1.x version should be feasible with little or no effort for all users.
+
+### Workarounds
+
+A workaround that works for both functions is to enforce a depth limit on the datastructure that is created from untrusted input. A limit of 1000 levels should prevent attacks from being successful on most systems. In systems with highly constrained hardware, we recommend lower limits, for example 100 levels.
+
+Another possible workaround that only works for \`_.flatten\`, is to pass a second argument that limits the flattening depth to 1000 or less.
+
+### References
+
+- https://github.com/jashkenas/underscore/issues/3011
+- https://underscorejs.org/#1.13.8
+- https://underscorejs.org/#flatten
+- https://underscorejs.org/#isEqual"
+,
+    "name": "underscore",
+    "patchedVersions": ">=1.13.8",
+    "path": "js-yaml>argparse>underscore",
+    "severity": "high",
+    "shortDescription": "Underscore has unlimited recursion in _.flatten and _.isEqual, potential for DoS attack",
+    "url": "https://github.com/advisories/GHSA-qpx9-hpmf-5gmw",
+    "vulnerableVersions": "<=1.13.7",
+  },
+  {
+    "cvss": {
+      "score": 5.3,
+      "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+    },
+    "id": 1112714,
+    "longDescription": 
+"Name: js-yaml
+Path: xmlbuilder2>js-yaml
+Severity: moderate
+Vulnerable versions: <3.14.2
+Patched versions: >=3.14.2
+CVSS: 5.3 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N)
+URL: https://github.com/advisories/GHSA-mh29-5h37-fv8m
+
+### Impact
+
+In js-yaml 4.1.0, 4.0.0, and 3.14.1 and below, it's possible for an attacker to modify the prototype of the result of a parsed yaml document via prototype pollution (\`__proto__\`). All users who parse untrusted yaml documents may be impacted.
+
+### Patches
+
+Problem is patched in js-yaml 4.1.1 and 3.14.2.
+
+### Workarounds
+
+You can protect against this kind of attack on the server by using \`node --disable-proto=delete\` or \`deno\` (in Deno, pollution protection is on by default).
+
+### References
+
+https://cheatsheetseries.owasp.org/cheatsheets/Prototype_Pollution_Prevention_Cheat_Sheet.html"
+,
+    "name": "js-yaml",
+    "patchedVersions": ">=3.14.2",
+    "path": "xmlbuilder2>js-yaml",
+    "severity": "moderate",
+    "shortDescription": "js-yaml has prototype pollution in merge (<<)",
+    "url": "https://github.com/advisories/GHSA-mh29-5h37-fv8m",
+    "vulnerableVersions": "<3.14.2",
+  },
+  {
+    "cvss": {
+      "score": 8.1,
+      "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    },
+    "id": 1115805,
+    "longDescription": 
+"Name: lodash-es
+Path: lodash-es
+Severity: high
+Vulnerable versions: >=4.0.0 <=4.17.23
+Patched versions: >=4.18.0
+CVSS: 8.1 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H)
+URL: https://github.com/advisories/GHSA-r5fr-rjxr-66jc
+
+### Impact
+
+The fix for [CVE-2021-23337](https://github.com/advisories/GHSA-35jh-r3h4-6jhm) added validation for the \`variable\` option in \`_.template\` but did not apply the same validation to \`options.imports\` key names. Both paths flow into the same \`Function()\` constructor sink.
+
+When an application passes untrusted input as \`options.imports\` key names, an attacker can inject default-parameter expressions that execute arbitrary code at template compilation time.
+
+Additionally, \`_.template\` uses \`assignInWith\` to merge imports, which enumerates inherited properties via \`for..in\`. If \`Object.prototype\` has been polluted by any other vector, the polluted keys are copied into the imports object and passed to \`Function()\`.
+
+### Patches
+
+Users should upgrade to version 4.18.0.
+
+The fix applies two changes:
+1. Validate \`importsKeys\` against the existing \`reForbiddenIdentifierChars\` regex (same check already used for the \`variable\` option)
+2. Replace \`assignInWith\` with \`assignWith\` when merging imports, so only own properties are enumerated
+
+### Workarounds
+
+Do not pass untrusted input as key names in \`options.imports\`. Only use developer-controlled, static key names."
+,
+    "name": "lodash-es",
+    "patchedVersions": ">=4.18.0",
+    "path": "lodash-es",
+    "severity": "high",
+    "shortDescription": "lodash vulnerable to Code Injection via \`_.template\` imports key names",
+    "url": "https://github.com/advisories/GHSA-r5fr-rjxr-66jc",
+    "vulnerableVersions": ">=4.0.0 <=4.17.23",
+  },
+  {
+    "cvss": {
+      "score": 6.5,
+      "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+    },
+    "id": 1115809,
+    "longDescription": 
+"Name: lodash-es
+Path: lodash-es
+Severity: moderate
+Vulnerable versions: <=4.17.23
+Patched versions: >=4.18.0
+CVSS: 6.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L)
+URL: https://github.com/advisories/GHSA-f23m-r3pf-42rh
+
+### Impact
+
+Lodash versions 4.17.23 and earlier are vulnerable to prototype pollution in the \`_.unset\` and \`_.omit\` functions. The fix for [CVE-2025-13465](https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg) only guards against string key members, so an attacker can bypass the check by passing array-wrapped path segments. This allows deletion of properties from built-in prototypes such as \`Object.prototype\`, \`Number.prototype\`, and \`String.prototype\`.
+
+The issue permits deletion of prototype properties but does not allow overwriting their original behavior.
+
+### Patches
+
+This issue is patched in 4.18.0.
+
+### Workarounds
+
+None. Upgrade to the patched version."
+,
+    "name": "lodash-es",
+    "patchedVersions": ">=4.18.0",
+    "path": "lodash-es",
+    "severity": "moderate",
+    "shortDescription": "lodash vulnerable to Prototype Pollution via array path bypass in \`_.unset\` and \`_.omit\`",
+    "url": "https://github.com/advisories/GHSA-f23m-r3pf-42rh",
+    "vulnerableVersions": "<=4.17.23",
+  },
+]
+`;

@@ -1,0 +1,151 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`bun can parse report 1`] = `
+[
+  {
+    "cvss": {
+      "score": 5.3,
+      "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+    },
+    "id": 1112714,
+    "longDescription": 
+"Name: js-yaml
+Path: js-yaml
+Severity: moderate
+Vulnerable versions: <3.14.2
+CVSS: 5.3 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N)
+URL: https://github.com/advisories/GHSA-mh29-5h37-fv8m"
+,
+    "name": "js-yaml",
+    "severity": "moderate",
+    "shortDescription": "js-yaml has prototype pollution in merge (<<)",
+    "url": "https://github.com/advisories/GHSA-mh29-5h37-fv8m",
+    "vulnerableVersions": "<3.14.2",
+  },
+  {
+    "id": 1095058,
+    "longDescription": 
+"Name: js-yaml
+Path: js-yaml
+Severity: high
+Vulnerable versions: <3.13.1
+URL: https://github.com/advisories/GHSA-8j8c-7jfh-h6hx"
+,
+    "name": "js-yaml",
+    "severity": "high",
+    "shortDescription": "Code Injection in js-yaml",
+    "url": "https://github.com/advisories/GHSA-8j8c-7jfh-h6hx",
+    "vulnerableVersions": "<3.13.1",
+  },
+  {
+    "cvss": {
+      "score": 5.9,
+      "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    },
+    "id": 1085724,
+    "longDescription": 
+"Name: js-yaml
+Path: js-yaml
+Severity: moderate
+Vulnerable versions: <3.13.0
+CVSS: 5.9 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H)
+URL: https://github.com/advisories/GHSA-2pr6-76vf-7546"
+,
+    "name": "js-yaml",
+    "severity": "moderate",
+    "shortDescription": "Denial of Service in js-yaml",
+    "url": "https://github.com/advisories/GHSA-2pr6-76vf-7546",
+    "vulnerableVersions": "<3.13.0",
+  },
+  {
+    "cvss": {
+      "score": 8.1,
+      "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    },
+    "id": 1115805,
+    "longDescription": 
+"Name: lodash-es
+Path: lodash-es
+Severity: high
+Vulnerable versions: >=4.0.0 <=4.17.23
+CVSS: 8.1 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H)
+URL: https://github.com/advisories/GHSA-r5fr-rjxr-66jc"
+,
+    "name": "lodash-es",
+    "severity": "high",
+    "shortDescription": "lodash vulnerable to Code Injection via \`_.template\` imports key names",
+    "url": "https://github.com/advisories/GHSA-r5fr-rjxr-66jc",
+    "vulnerableVersions": ">=4.0.0 <=4.17.23",
+  },
+  {
+    "cvss": {
+      "score": 6.5,
+      "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+    },
+    "id": 1115809,
+    "longDescription": 
+"Name: lodash-es
+Path: lodash-es
+Severity: moderate
+Vulnerable versions: <=4.17.23
+CVSS: 6.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L)
+URL: https://github.com/advisories/GHSA-f23m-r3pf-42rh"
+,
+    "name": "lodash-es",
+    "severity": "moderate",
+    "shortDescription": "lodash vulnerable to Prototype Pollution via array path bypass in \`_.unset\` and \`_.omit\`",
+    "url": "https://github.com/advisories/GHSA-f23m-r3pf-42rh",
+    "vulnerableVersions": "<=4.17.23",
+  },
+  {
+    "cvss": {
+      "score": 9.8,
+      "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    },
+    "id": 1109570,
+    "longDescription": 
+"Name: underscore
+Path: underscore
+Severity: critical
+Vulnerable versions: >=1.3.2 <1.12.1
+CVSS: 9.8 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H)
+URL: https://github.com/advisories/GHSA-cf4h-3jhx-xvhq"
+,
+    "name": "underscore",
+    "severity": "critical",
+    "shortDescription": "Arbitrary Code Execution in underscore",
+    "url": "https://github.com/advisories/GHSA-cf4h-3jhx-xvhq",
+    "vulnerableVersions": ">=1.3.2 <1.12.1",
+  },
+  {
+    "id": 1113950,
+    "longDescription": 
+"Name: underscore
+Path: underscore
+Severity: high
+Vulnerable versions: <=1.13.7
+URL: https://github.com/advisories/GHSA-qpx9-hpmf-5gmw"
+,
+    "name": "underscore",
+    "severity": "high",
+    "shortDescription": "Underscore has unlimited recursion in _.flatten and _.isEqual, potential for DoS attack",
+    "url": "https://github.com/advisories/GHSA-qpx9-hpmf-5gmw",
+    "vulnerableVersions": "<=1.13.7",
+  },
+  {
+    "id": 1085693,
+    "longDescription": 
+"Name: underscore.string
+Path: underscore.string
+Severity: moderate
+Vulnerable versions: <3.3.5
+URL: https://github.com/advisories/GHSA-v2p6-4mp7-3r9v"
+,
+    "name": "underscore.string",
+    "severity": "moderate",
+    "shortDescription": "Regular Expression Denial of Service in underscore.string",
+    "url": "https://github.com/advisories/GHSA-v2p6-4mp7-3r9v",
+    "vulnerableVersions": "<3.3.5",
+  },
+]
+`;
