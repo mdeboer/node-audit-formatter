@@ -4,6 +4,7 @@ import { Argument, Command, Option } from "@commander-js/extra-typings";
 import { BunParser, NpmParser, type Parser, PnpmParser, YarnBerryParser, YarnClassicParser } from "./parser";
 import { CtrfFormatter, type Formatter, JUnitFormatter } from "./formatter";
 import { match } from "ts-pattern";
+import { GithubFormatter } from "./formatter/github-formatter.ts";
 
 const app = new Command()
     .showHelpAfterError(true)
@@ -39,6 +40,9 @@ const app = new Command()
     .addOption(
         (new Option("-o, --output <path>", "Path to output file."))
             .default("-", "\"-\", output to stdout"),
+    )
+    .addOption(
+        new Option("-p, --package-json", "Path to audited package.json."),
     );
 
 app.action(async (packageManager, options) => {
@@ -55,6 +59,7 @@ app.action(async (packageManager, options) => {
         .returnType<Formatter>()
         .with("junit", () => new JUnitFormatter())
         .with("crtf", () => new CtrfFormatter())
+        .with("github", () => new GithubFormatter())
         .otherwise(() => app.error(`Unsupported output format '${options.format}'.`));
 
     // Write report.
