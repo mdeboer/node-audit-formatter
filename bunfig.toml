@@ -1,0 +1,11 @@
+[test]
+root = "tests"
+
+overageSkipTestFiles = true
+coveragePathIgnorePatterns = [
+    "tests/fixtures/**"
+]
+coverageThreshold = {
+    lines = 0,
+    functions = 0
+}

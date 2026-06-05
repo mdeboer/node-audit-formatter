@@ -21,7 +21,7 @@ export class BunParser extends Parser {
                         }),
                     }),
                 ),
-                packages => packages,
+                (packages) => packages,
             )
             .otherwise(() => {
                 throw new ParserError("Invalid audit report format.");

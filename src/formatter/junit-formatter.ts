@@ -13,25 +13,25 @@ export class JUnitFormatter implements Formatter {
                 "@errors": totalVulnerabilities,
                 "@time": 0,
                 "@timestamp": new Date().toISOString(),
-                "testsuite": [] as object[],
+                testsuite: [] as object[],
             },
         };
 
-        for (const [pkg, va] of Object.entries(groupedVulnerabilities)) {
+        for (const [pkg, pkgVulnerabilities] of Object.entries(groupedVulnerabilities)) {
             const suite = {
                 "@name": pkg,
-                "@tests": va.length,
-                "@errors": va.length,
+                "@tests": pkgVulnerabilities.length,
+                "@errors": pkgVulnerabilities.length,
                 "@time": 0,
-                "testcase": [] as object[],
+                testcase: [] as object[],
             };
 
-            for (const v of va) {
+            for (const v of pkgVulnerabilities) {
                 suite.testcase.push({
-                    "@name": v.shortDescription,
+                    "@name": `${v.name} ${v.vulnerableVersions} (${v.severity})`,
                     "@classname": v.path ?? v.name,
                     "@time": 0,
-                    "error": [{ $: v.longDescription }],
+                    error: [{ $: v.longDescription }],
                 });
             }
 

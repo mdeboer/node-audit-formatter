@@ -1,0 +1,114 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`no packages 1`] = `
+"<?xml version="1.0"?>
+<testsuites tests="0" errors="0" time="0" timestamp="2020-01-01T00:00:00.000Z"/>"
+`;
+
+exports[`single package with minimal options 1`] = `
+"<?xml version="1.0"?>
+<testsuites tests="1" errors="1" time="0" timestamp="2020-01-01T00:00:00.000Z">
+  <testsuite name="my-vulnerable-package" tests="1" errors="1" time="0">
+    <testcase name="my-vulnerable-package &gt;=1.0.0 &lt;=1.3.2 (moderate)" classname="my-vulnerable-package" time="0">
+      <error><![CDATA[### Impact
+
+This package is completely broken
+
+### Workarounds
+
+There are no known workarounds.]]></error>
+    </testcase>
+  </testsuite>
+</testsuites>"
+`;
+
+exports[`single package with all options 1`] = `
+"<?xml version="1.0"?>
+<testsuites tests="1" errors="1" time="0" timestamp="2020-01-01T00:00:00.000Z">
+  <testsuite name="my-vulnerable-package" tests="1" errors="1" time="0">
+    <testcase name="my-vulnerable-package &gt;=1.0.0 &lt;=1.3.2 (moderate)" classname="my-vulnerable-package" time="0">
+      <error><![CDATA[### Impact
+
+This package is completely broken
+
+### Workarounds
+
+There are no known workarounds.]]></error>
+    </testcase>
+  </testsuite>
+</testsuites>"
+`;
+
+exports[`multiple packages with minimal options 1`] = `
+"<?xml version="1.0"?>
+<testsuites tests="3" errors="3" time="0" timestamp="2020-01-01T00:00:00.000Z">
+  <testsuite name="my-vulnerable-package" tests="2" errors="2" time="0">
+    <testcase name="my-vulnerable-package &gt;=1.0.0 &lt;=1.3.2 (moderate)" classname="my-vulnerable-package" time="0">
+      <error><![CDATA[### Impact
+
+This package is completely broken
+
+### Workarounds
+
+There are no known workarounds.]]></error>
+    </testcase>
+    <testcase name="my-vulnerable-package &gt;=1.3.0 &lt;=1.3.5 (high)" classname="my-vulnerable-package" time="0">
+      <error><![CDATA[### Impact
+
+This package is completely broken and unsafe to use
+
+### Workarounds
+
+There are no known workarounds, good luck.]]></error>
+    </testcase>
+  </testsuite>
+  <testsuite name="my-other-vulnerable-package" tests="1" errors="1" time="0">
+    <testcase name="my-other-vulnerable-package &gt;=4.0.0 &lt;=4.1.3 (critical)" classname="my-other-vulnerable-package" time="0">
+      <error><![CDATA[### Impact
+
+Severe impact, like world ending.
+
+### Workarounds
+
+Turn it off and on again, should do the trick.]]></error>
+    </testcase>
+  </testsuite>
+</testsuites>"
+`;
+
+exports[`multiple packages with all options 1`] = `
+"<?xml version="1.0"?>
+<testsuites tests="3" errors="3" time="0" timestamp="2020-01-01T00:00:00.000Z">
+  <testsuite name="my-vulnerable-package" tests="2" errors="2" time="0">
+    <testcase name="my-vulnerable-package &gt;=1.0.0 &lt;=1.3.2 (moderate)" classname="my-vulnerable-package" time="0">
+      <error><![CDATA[### Impact
+
+This package is completely broken
+
+### Workarounds
+
+There are no known workarounds.]]></error>
+    </testcase>
+    <testcase name="my-vulnerable-package &gt;=1.3.0 &lt;=1.3.5 (high)" classname="my-other-vulnerable-package&gt;my-vulnerable-package" time="0">
+      <error><![CDATA[### Impact
+
+This package is completely broken and unsafe to use
+
+### Workarounds
+
+There are no known workarounds, good luck.]]></error>
+    </testcase>
+  </testsuite>
+  <testsuite name="my-other-vulnerable-package" tests="1" errors="1" time="0">
+    <testcase name="my-other-vulnerable-package &gt;=2.0.0 &lt;=3.0.5 (critical)" classname="my-other-vulnerable-package" time="0">
+      <error><![CDATA[### Impact
+
+Severe impact, like world ending.
+
+### Workarounds
+
+Turn it off and on again, should do the trick.]]></error>
+    </testcase>
+  </testsuite>
+</testsuites>"
+`;

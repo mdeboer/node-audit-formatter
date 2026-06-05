@@ -27,7 +27,7 @@ export class NpmParser extends Parser {
                         ),
                     }).select(),
                 },
-                doc => doc,
+                (doc) => doc,
             )
             .otherwise(() => {
                 throw new ParserError("Invalid audit report format.");

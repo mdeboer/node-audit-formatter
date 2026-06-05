@@ -34,19 +34,20 @@
         "src",
         "tsconfig.json"
     ],
+    "scripts": {
+        "format": "prettier src tests --write"
+    },
     "dependencies": {
         "@commander-js/extra-typings": "^14.0.0",
+        "@humanwhocodes/momoa": "^3.3.10",
         "commander": "^14.0.3",
         "ts-pattern": "^5.9.0",
         "xmlbuilder2": "^4.0.3"
     },
     "devDependencies": {
-        "@eslint/js": "^10.0.1",
-        "@stylistic/eslint-plugin": "^5.10.0",
-        "@types/bun": "^1.3.12",
+        "@types/bun": "^1.3.14",
         "ctrf": "^0.2.0",
-        "eslint": "^10.2.1",
-        "globals": "^17.5.0",
-        "typescript-eslint": "^8.59.0"
+        "globals": "^17.6.0",
+        "prettier": "^3.8.3"
     }
 }

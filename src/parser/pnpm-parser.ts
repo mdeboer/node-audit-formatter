@@ -27,7 +27,7 @@ export class PnpmParser extends Parser {
                         url: P.string.optional(),
                     }).select(),
                 },
-                advisories => advisories,
+                (advisories) => advisories,
             )
             .otherwise(() => {
                 throw new ParserError("Invalid audit report format.");

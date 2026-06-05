@@ -1,7 +1,6 @@
 import type { Vulnerability } from ".";
 
-export class ParserError extends Error {
-}
+export class ParserError extends Error {}
 
 export abstract class Parser {
     public abstract parse(input: ReadableStream<Uint8Array>): Promise<Vulnerability[]>;
@@ -10,16 +9,13 @@ export abstract class Parser {
      * Enhance the long description.
      *
      * This method prepends a human-readable summary to the long description of the {@link Vulnerability}.
-     *
-     * @param {Vulnerability} vuln
-     * @protected
      */
     protected enhanceLongDescription(vuln: Vulnerability): string {
-        let longDescription: string
-            = `Name: ${vuln.name}\n`
-                + `Path: ${vuln.path ?? vuln.name}\n`
-                + `Severity: ${vuln.severity}\n`
-                + `Vulnerable versions: ${vuln.vulnerableVersions}`;
+        let longDescription: string =
+            `Name: ${vuln.name}\n` +
+            `Path: ${vuln.path ?? vuln.name}\n` +
+            `Severity: ${vuln.severity}\n` +
+            `Vulnerable versions: ${vuln.vulnerableVersions}`;
 
         if (vuln.patchedVersions) {
             longDescription += `\nPatched versions: ${vuln.patchedVersions}`;
@@ -32,6 +28,8 @@ export abstract class Parser {
         if (vuln.url) {
             longDescription += `\nURL: ${vuln.url}`;
         }
+
+        longDescription += `\n\n${vuln.shortDescription}`;
 
         if (vuln.longDescription) {
             longDescription += `\n\n${vuln.longDescription}`;
@@ -49,6 +47,7 @@ export abstract class JsonlParser extends Parser {
      */
     public async parse(input: ReadableStream<Uint8Array>): Promise<Vulnerability[]> {
         let buffer = new Uint8Array(0);
+        let linesRead = 0;
         const vulnerabilities: Vulnerability[] = [];
 
         for await (const chunk of input) {
@@ -56,8 +55,10 @@ export abstract class JsonlParser extends Parser {
 
             const { values, read, error } = Bun.JSONL.parseChunk(buffer);
 
+            linesRead += values.length;
+
             if (error) {
-                throw new ParserError("Error parsing audit report data", {
+                throw new ParserError(`Invalid audit report data at line ${linesRead + 1}`, {
                     cause: error,
                 });
             }

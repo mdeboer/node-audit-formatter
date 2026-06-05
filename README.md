@@ -5,6 +5,7 @@
 
 ![GitHub License](https://img.shields.io/github/license/mdeboer/node-audit-formatter)
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/mdeboer/node-audit-formatter/tests.yml)
+[![codecov](https://codecov.io/github/mdeboer/node-audit-formatter/graph/badge.svg?token=NT5R0KUU24)](https://codecov.io/github/mdeboer/node-audit-formatter)
 ![GitHub Release](https://img.shields.io/github/v/release/mdeboer/node-audit-formatter)
 ![NPM Downloads](https://img.shields.io/npm/d18m/node-audit-formatter)
 ![GitHub Repo stars](https://img.shields.io/github/stars/mdeboer/node-audit-formatter)
@@ -36,6 +37,7 @@ The JSON audit report output from the following package managers are supported:
 
 - [JUnit](https://github.com/testmoapp/junitxml)
 - [CTRF (Common Test Report Format)](https://ctrf.io)
+- [GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#setting-an-error-message)
 
 ## 🚀 How to use
 
