@@ -20,8 +20,7 @@ export interface GithubFormatterOptions {
  * @see https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#setting-an-error-message
  */
 export class GithubFormatter implements Formatter {
-    constructor(private options: GithubFormatterOptions = {}) {
-    }
+    constructor(private options: GithubFormatterOptions = {}) {}
 
     public write(vulnerabilities: Vulnerability[]): string {
         const lines: string[] = [];
@@ -102,8 +101,7 @@ export class GithubFormatter implements Formatter {
             if (nodeName === "dependencies" && (node as MemberNode).value.type === "Object") {
                 dependencies.push(...((node as MemberNode).value as ObjectNode).members);
                 foundDependencies = true;
-            }
-            else if (nodeName === "devDependencies" && (node as MemberNode).value.type === "Object") {
+            } else if (nodeName === "devDependencies" && (node as MemberNode).value.type === "Object") {
                 dependencies.push(...((node as MemberNode).value as ObjectNode).members);
                 foundDevDependencies = true;
             }
@@ -144,10 +142,7 @@ export class GithubFormatter implements Formatter {
      * @see https://github.com/actions/toolkit/tree/main/packages/core
      */
     private escapeData(s: string): string {
-        return s
-            .replace(/%/g, "%25")
-            .replace(/\r/g, "%0D")
-            .replace(/\n/g, "%0A");
+        return s.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
     }
 
     /**

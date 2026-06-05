@@ -13,7 +13,7 @@ export class JUnitFormatter implements Formatter {
                 "@errors": totalVulnerabilities,
                 "@time": 0,
                 "@timestamp": new Date().toISOString(),
-                "testsuite": [] as object[],
+                testsuite: [] as object[],
             },
         };
 
@@ -23,7 +23,7 @@ export class JUnitFormatter implements Formatter {
                 "@tests": pkgVulnerabilities.length,
                 "@errors": pkgVulnerabilities.length,
                 "@time": 0,
-                "testcase": [] as object[],
+                testcase: [] as object[],
             };
 
             for (const v of pkgVulnerabilities) {
@@ -31,7 +31,7 @@ export class JUnitFormatter implements Formatter {
                     "@name": `${v.name} ${v.vulnerableVersions} (${v.severity})`,
                     "@classname": v.path ?? v.name,
                     "@time": 0,
-                    "error": [{ $: v.longDescription }],
+                    error: [{ $: v.longDescription }],
                 });
             }
 

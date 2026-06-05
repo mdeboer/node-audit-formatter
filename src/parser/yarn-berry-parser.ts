@@ -9,10 +9,10 @@ export class YarnBerryParser extends JsonlParser {
                 {
                     value: P.string.select("name"),
                     children: P.select("advisory", {
-                        "ID": P.union(P.string, P.number).optional(),
-                        "Issue": P.string,
-                        "URL": P.string.optional(),
-                        "Severity": P.string,
+                        ID: P.union(P.string, P.number).optional(),
+                        Issue: P.string,
+                        URL: P.string.optional(),
+                        Severity: P.string,
                         "Vulnerable Versions": P.string,
                     }),
                 },
