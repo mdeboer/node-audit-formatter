@@ -36,6 +36,7 @@ The JSON audit report output from the following package managers are supported:
 
 - [JUnit](https://github.com/testmoapp/junitxml)
 - [CTRF (Common Test Report Format)](https://ctrf.io)
+- [GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#setting-an-error-message)
 
 ## 🚀 How to use
 

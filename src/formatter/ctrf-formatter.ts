@@ -34,7 +34,7 @@ export class CtrfFormatter implements Formatter {
 
         for (const v of vulnerabilities) {
             const test: Record<string, unknown> = {
-                name: v.shortDescription,
+                name: `${v.name} ${v.vulnerableVersions} (${v.severity})`,
                 status: "failed",
                 type: "audit",
                 trace: v.longDescription,

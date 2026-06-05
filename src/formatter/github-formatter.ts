@@ -45,7 +45,11 @@ export class GithubFormatter implements Formatter {
             );
         }
 
-        return lines.join(os.EOL);
+        if (lines.length === 0) {
+            return "";
+        }
+
+        return lines.join(os.EOL) + os.EOL;
     }
 
     private createError(message: string, params: Record<string, string | number | undefined>): string {

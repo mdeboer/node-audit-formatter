@@ -1,10 +1,11 @@
 #!/usr/bin/env bun
+import type { Parser } from "./parser";
+import type { Formatter } from "./formatter";
 
 import { Argument, Command, Option } from "@commander-js/extra-typings";
-import { BunParser, NpmParser, type Parser, PnpmParser, YarnBerryParser, YarnClassicParser } from "./parser";
-import { CtrfFormatter, type Formatter, JUnitFormatter } from "./formatter";
+import { BunParser, NpmParser, PnpmParser, YarnBerryParser, YarnClassicParser } from "./parser";
+import { CtrfFormatter, JUnitFormatter, GithubFormatter } from "./formatter";
 import { match } from "ts-pattern";
-import { GithubFormatter } from "./formatter/github-formatter.ts";
 
 const app = new Command()
     .showHelpAfterError(true)
@@ -12,38 +13,23 @@ const app = new Command()
     .name(process.env.npm_package_name ?? "")
     .version(process.env.npm_package_version ?? "")
     .addArgument(
-        (new Argument(
-            "<package-manager>",
-            "Package manager used to generate input audit report.",
-        ))
-            .choices([
-                "bun",
-                "npm",
-                "pnpm",
-                "yarn",
-                "yarn-berry",
-                "yarn-classic",
-            ]),
+        new Argument("<package-manager>", "Package manager used to generate input audit report.").choices([
+            "bun",
+            "npm",
+            "pnpm",
+            "yarn",
+            "yarn-berry",
+            "yarn-classic",
+        ]),
     )
     .addOption(
-        (new Option("-f, --format <format>", "Output report format."))
-            .choices([
-                "junit",
-                "ctrf",
-            ])
+        new Option("-f, --format <format>", "Output report format.")
+            .choices(["junit", "ctrf", "github"])
             .default("junit"),
     )
-    .addOption(
-        (new Option("-i, --input <path>", "Path to input file."))
-            .default("-", "\"-\", read from stdin"),
-    )
-    .addOption(
-        (new Option("-o, --output <path>", "Path to output file."))
-            .default("-", "\"-\", output to stdout"),
-    )
-    .addOption(
-        new Option("-p, --package-json", "Path to audited package.json."),
-    );
+    .addOption(new Option("-i, --input <path>", "Path to input file").default("-", '"-", read from stdin'))
+    .addOption(new Option("-o, --output <path>", "Path to output file").default("-", '"-", output to stdout'))
+    .addOption(new Option("-p, --package-json <path>", "Path to audited package.json"));
 
 app.action(async (packageManager, options) => {
     const parser = match(packageManager.toLowerCase())
@@ -59,7 +45,13 @@ app.action(async (packageManager, options) => {
         .returnType<Formatter>()
         .with("junit", () => new JUnitFormatter())
         .with("crtf", () => new CtrfFormatter())
-        .with("github", () => new GithubFormatter())
+        .with(
+            "github",
+            () =>
+                new GithubFormatter({
+                    packageJsonPath: options.packageJson,
+                }),
+        )
         .otherwise(() => app.error(`Unsupported output format '${options.format}'.`));
 
     // Write report.

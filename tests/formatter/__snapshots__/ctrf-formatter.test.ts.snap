@@ -43,17 +43,17 @@ exports[`single package with minimal options 1`] = `
     },
     "tests": [
       {
-        "name": "my-package vulnerable to some stupid exploit",
+        "name": "my-vulnerable-package >=1.0.0 <=1.3.2 (moderate)",
         "status": "failed",
         "type": "audit",
-        "trace": "",
+        "trace": "### Impact\\n\\nThis package is completely broken\\n\\n### Workarounds\\n\\nThere are no known workarounds.",
         "duration": 0,
         "suite": [
-          "my-package"
+          "my-vulnerable-package"
         ],
         "extra": {
           "vulnerableVersions": ">=1.0.0 <=1.3.2",
-          "severity": "high"
+          "severity": "moderate"
         }
       }
     ]
@@ -81,21 +81,20 @@ exports[`single package with all options 1`] = `
     },
     "tests": [
       {
-        "name": "my-package vulnerable to some stupid exploit",
+        "name": "my-vulnerable-package >=1.0.0 <=1.3.2 (moderate)",
         "status": "failed",
         "type": "audit",
         "trace": "### Impact\\n\\nThis package is completely broken\\n\\n### Workarounds\\n\\nThere are no known workarounds.",
         "duration": 0,
         "suite": [
-          "my-other-package",
-          "my-package"
+          "my-vulnerable-package"
         ],
         "extra": {
-          "path": "my-other-package>my-package",
+          "path": "my-vulnerable-package",
           "vulnerableVersions": ">=1.0.0 <=1.3.2",
           "patchedVersions": ">=1.3.3",
           "url": "https://example.org/advisories/EXAMPLE-1234",
-          "severity": "high",
+          "severity": "moderate",
           "cvss": {
             "score": 5.3,
             "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
@@ -127,45 +126,45 @@ exports[`multiple packages with minimal options 1`] = `
     },
     "tests": [
       {
-        "name": "my-package vulnerable to some stupid exploit",
+        "name": "my-vulnerable-package >=1.0.0 <=1.3.2 (moderate)",
         "status": "failed",
         "type": "audit",
-        "trace": "",
+        "trace": "### Impact\\n\\nThis package is completely broken\\n\\n### Workarounds\\n\\nThere are no known workarounds.",
         "duration": 0,
         "suite": [
-          "my-package"
+          "my-vulnerable-package"
         ],
         "extra": {
           "vulnerableVersions": ">=1.0.0 <=1.3.2",
+          "severity": "moderate"
+        }
+      },
+      {
+        "name": "my-vulnerable-package >=1.3.0 <=1.3.5 (high)",
+        "status": "failed",
+        "type": "audit",
+        "trace": "### Impact\\n\\nThis package is completely broken and unsafe to use\\n\\n### Workarounds\\n\\nThere are no known workarounds, good luck.",
+        "duration": 0,
+        "suite": [
+          "my-vulnerable-package"
+        ],
+        "extra": {
+          "vulnerableVersions": ">=1.3.0 <=1.3.5",
           "severity": "high"
         }
       },
       {
-        "name": "my-package vulnerable to some other stupid exploit",
+        "name": "my-other-vulnerable-package >=4.0.0 <=4.1.3 (critical)",
         "status": "failed",
         "type": "audit",
-        "trace": "",
+        "trace": "### Impact\\n\\nSevere impact, like world ending.\\n\\n### Workarounds\\n\\nTurn it off and on again, should do the trick.",
         "duration": 0,
         "suite": [
-          "my-package"
-        ],
-        "extra": {
-          "vulnerableVersions": ">=1.3.0 <=1.3.5",
-          "severity": "moderate"
-        }
-      },
-      {
-        "name": "my-other-package vulnerable to yet another stupid exploit",
-        "status": "failed",
-        "type": "audit",
-        "trace": "",
-        "duration": 0,
-        "suite": [
-          "my-other-package"
+          "my-other-vulnerable-package"
         ],
         "extra": {
           "vulnerableVersions": ">=4.0.0 <=4.1.3",
-          "severity": "moderate"
+          "severity": "critical"
         }
       }
     ]
@@ -193,16 +192,16 @@ exports[`multiple packages with all options 1`] = `
     },
     "tests": [
       {
-        "name": "my-package vulnerable to some stupid exploit",
+        "name": "my-vulnerable-package >=1.0.0 <=1.3.2 (moderate)",
         "status": "failed",
         "type": "audit",
         "trace": "### Impact\\n\\nThis package is completely broken\\n\\n### Workarounds\\n\\nThere are no known workarounds.",
         "duration": 0,
         "suite": [
-          "my-package"
+          "my-vulnerable-package"
         ],
         "extra": {
-          "path": "my-package",
+          "path": "my-vulnerable-package",
           "vulnerableVersions": ">=1.0.0 <=1.3.2",
           "patchedVersions": ">=1.3.3",
           "url": "https://example.org/advisories/EXAMPLE-1234",
@@ -214,17 +213,17 @@ exports[`multiple packages with all options 1`] = `
         }
       },
       {
-        "name": "my-package vulnerable to some other stupid exploit",
+        "name": "my-vulnerable-package >=1.3.0 <=1.3.5 (high)",
         "status": "failed",
         "type": "audit",
         "trace": "### Impact\\n\\nThis package is completely broken and unsafe to use\\n\\n### Workarounds\\n\\nThere are no known workarounds, good luck.",
         "duration": 0,
         "suite": [
-          "my-other-package",
-          "my-package"
+          "my-other-vulnerable-package",
+          "my-vulnerable-package"
         ],
         "extra": {
-          "path": "my-other-package>my-package",
+          "path": "my-other-vulnerable-package>my-vulnerable-package",
           "vulnerableVersions": ">=1.3.0 <=1.3.5",
           "patchedVersions": ">=1.3.6",
           "url": "https://example.org/advisories/EXAMPLE-12345",
@@ -236,16 +235,16 @@ exports[`multiple packages with all options 1`] = `
         }
       },
       {
-        "name": "my-other-package vulnerable to some random exploit",
+        "name": "my-other-vulnerable-package >=2.0.0 <=3.0.5 (critical)",
         "status": "failed",
         "type": "audit",
         "trace": "### Impact\\n\\nSevere impact, like world ending.\\n\\n### Workarounds\\n\\nTurn it off and on again, should do the trick.",
         "duration": 0,
         "suite": [
-          "my-other-package"
+          "my-other-vulnerable-package"
         ],
         "extra": {
-          "path": "my-other-package",
+          "path": "my-other-vulnerable-package",
           "vulnerableVersions": ">=2.0.0 <=3.0.5",
           "patchedVersions": ">=4.0.0",
           "url": "https://example.org/advisories/EXAMPLE-123456",
